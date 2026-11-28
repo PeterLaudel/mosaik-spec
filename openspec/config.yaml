@@ -1,32 +1,19 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+# Constraints every agent reads before writing an artifact. Keep this to what can't be inferred
+# from the code; detailed conventions live in the code repos (e.g. mosaik/docs/guidelines.md).
+context: |
+  Mosaik is practice management for psychotherapists. It stores health data: treat all patient data as sensitive.
+  Two repos: mosaik (NestJS API, owns the database and sign-in) and mosaik-ui (Next.js, a pure client of the API).
+  The UI talks to the API only through the oRPC contract published as @peterlaudel/mosaik-contract.
+  Each API feature owns its contract and its own view of shared tables; features never import another feature's contract.
+  The database must work on both SQLite and Postgres.
+  Clinical text goes to a language model only after pseudonymization, and only to the local model (Ollama).
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
-
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+rules:
+  design:
+    - Name which repos the change touches
+    - State whether the contract changes; if it does, plan the version bump in packages/contract/package.json
+    - List database migrations, if any
+  tasks:
+    - Group tasks by repo (mosaik, mosaik-ui) so each can be applied in its own session
