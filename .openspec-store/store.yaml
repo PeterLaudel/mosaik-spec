@@ -1,0 +1,3 @@
+version: 1
+id: mosaik-spec
+remote: git@github.com:PeterLaudel/mosaik-spec.git
