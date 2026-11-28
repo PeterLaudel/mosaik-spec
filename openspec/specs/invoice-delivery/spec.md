@@ -12,6 +12,17 @@ The system SHALL generate an invoice PDF that shows the practice's details, the 
 - **WHEN** a user generates the PDF for an invoice with three positions
 - **THEN** the PDF lists the three positions and the total amount
 
+### Requirement: Treated patient and diagnosis on the invoice
+The invoice PDF SHALL name the treated patient as "Behandelt wurde: <surname>, <name>, geb.: <birthdate>" and SHALL print the patient's diagnosis below it, even when the invoice is addressed to another billing contact. When the patient has no diagnosis, that line SHALL be empty.
+
+#### Scenario: Invoice addressed to a parent
+- **WHEN** an invoice for a patient with the diagnosis "F32.1" is addressed to the patient's mother
+- **THEN** the PDF is addressed to the mother and states the patient's name, birthdate and "F32.1"
+
+#### Scenario: No diagnosis
+- **WHEN** the patient has no diagnosis
+- **THEN** the PDF names the patient and shows no diagnosis
+
 ### Requirement: SEPA payment QR code
 The invoice PDF SHALL contain a SEPA QR code for the total amount, payable to the therapeut's IBAN and BIC, with purpose code `MEDI` and the invoice number as remittance information.
 
@@ -43,11 +54,19 @@ The system SHALL send an invoice to the patient's billing email from the signed-
 - **THEN** sending fails and the invoice's status is unchanged
 
 ### Requirement: Password-protected attachment
-The PDF attached to the email SHALL be encrypted, opening with the patient's invoice password when one is set.
+The PDF attached to the email SHALL be encrypted with AES-256, opening with the patient's invoice password when one is set. Without an invoice password, the attachment SHALL open without a password, and the practice's owner password SHALL still restrict changes to it. Only the emailed copy SHALL be encrypted: the PDF stored with the invoice, and downloaded from the invoice list, SHALL NOT be password-protected.
 
 #### Scenario: Patient with an invoice password
 - **WHEN** an invoice is sent to a patient whose invoice password is set
 - **THEN** the attached PDF opens only with that password
+
+#### Scenario: Patient without an invoice password
+- **WHEN** an invoice is sent to a patient who has no invoice password
+- **THEN** the attached PDF opens without a password
+
+#### Scenario: Downloading a protected patient's invoice
+- **WHEN** a user downloads the invoice of a patient who has an invoice password
+- **THEN** the downloaded PDF opens without a password
 
 ### Requirement: Local mail without sending
 When the mail transport is set to `json`, the system SHALL build the mail without sending it, so that the flow can be used locally without Gmail.

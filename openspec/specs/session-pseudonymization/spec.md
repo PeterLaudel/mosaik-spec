@@ -16,6 +16,18 @@ After a session is finalized, the system SHALL pseudonymize its clinical notes a
 - **WHEN** pseudonymizing a session raises an error
 - **THEN** the status is set to `failed`
 
+### Requirement: Background worker retries failed jobs
+Pseudonymization SHALL run in a worker process separate from the API, which checks for queued jobs every 2 seconds. A job that fails SHALL stay queued and be tried again on every check until it succeeds; there is no limit on attempts. While a retry is pending, the session's status SHALL remain `failed`.
+
+#### Scenario: Language model temporarily unavailable
+- **WHEN** the local language model is unreachable while a finalized session is processed
+- **THEN** the status becomes `failed`
+- **AND** once the model is reachable again, a later attempt succeeds and the status becomes `done`
+
+#### Scenario: Worker not running
+- **WHEN** a session is finalized while the worker process is stopped
+- **THEN** the job stays queued and is processed after the worker starts
+
 ### Requirement: Identifying data is replaced
 Pseudonymization SHALL replace the patient's full name, first name and surname with `[Patient]`, the patient's birthdate (ISO and `DD.MM.YYYY` forms) with `[Geburtsdatum]`, the patient's city and street with `[Ort]`, and the names of all therapeuts with `[Therapeut]`, matching whole words regardless of case. A local language model SHALL then remove remaining identifying details.
 

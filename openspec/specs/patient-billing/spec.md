@@ -6,11 +6,15 @@ Decides where a patient's invoices go and how they are protected: the billing co
 ## Requirements
 
 ### Requirement: Billing contact defaults to the patient
-The patient form SHALL offer to bill the patient themselves ("Rechnung an Patienten"). While that is selected, the billing name, surname, email and address SHALL be copied from the patient's own data and SHALL NOT be editable.
+The patient form SHALL offer to bill the patient themselves ("Rechnung an Patienten"). While that is selected, the billing name, surname, email and address SHALL be copied from the patient's own data, SHALL follow every change to that data as the user types, and SHALL NOT be editable.
 
 #### Scenario: Patient pays their own invoices
 - **WHEN** a user selects "Rechnung an Patienten"
 - **THEN** the billing fields take the patient's name, surname, email and address and are locked
+
+#### Scenario: Editing the patient's address
+- **WHEN** "Rechnung an Patienten" is selected and the user changes the patient's street
+- **THEN** the billing street changes to the same value
 
 #### Scenario: Someone else pays
 - **WHEN** a user clears "Rechnung an Patienten"
