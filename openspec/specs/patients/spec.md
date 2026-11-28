@@ -23,6 +23,28 @@ The system SHALL let users create a patient and update all fields of an existing
 - **WHEN** a user saves changes to an existing patient
 - **THEN** the stored record reflects the changes and is returned
 
+### Requirement: Billing contact defaults to the patient
+The patient form SHALL offer to bill the patient themselves ("Rechnung an Patienten"). While that is selected, the billing name, surname, email and address SHALL be copied from the patient's own data and SHALL NOT be editable.
+
+#### Scenario: Patient pays their own invoices
+- **WHEN** a user selects "Rechnung an Patienten"
+- **THEN** the billing fields take the patient's name, surname, email and address and are locked
+
+#### Scenario: Someone else pays
+- **WHEN** a user clears "Rechnung an Patienten"
+- **THEN** the billing fields can be filled in separately
+
+### Requirement: Invoice password
+The patient form SHALL let the user protect the patient's invoices with a password ("Rechnung mit Passwort schützen"). Turning it on SHALL propose a password made of the first letters of name and surname followed by the birthdate as `YYYYMMDD`, in upper case, which the user can change. Turning it off SHALL clear the password.
+
+#### Scenario: Proposed password
+- **WHEN** a user turns on the invoice password for Anna Muster, born 1990-04-12
+- **THEN** the proposed password is `AM19900412`
+
+#### Scenario: Turning it off
+- **WHEN** a user turns the invoice password off
+- **THEN** the patient is saved without an invoice password
+
 ### Requirement: Find a patient
 The system SHALL return a single patient by id.
 

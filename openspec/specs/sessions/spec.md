@@ -67,6 +67,53 @@ The system SHALL let users update any subset of a session's fields. Setting the 
 - **WHEN** a user updates a session that is already final and keeps it final
 - **THEN** it is not queued for pseudonymization again
 
+### Requirement: Start or continue from the patient's sessions tab
+The patient's sessions tab SHALL offer to continue the open draft when one exists, and otherwise to start a new session, which creates a draft and opens it. Selecting a session in the list SHALL open it.
+
+#### Scenario: Draft exists
+- **WHEN** a patient has an open draft
+- **THEN** the tab offers "Sitzung fortsetzen", which opens that draft, and offers no way to start another
+
+#### Scenario: No draft
+- **WHEN** a patient has no open draft and the user chooses "Sitzung starten"
+- **THEN** a new draft is created and opened
+
+### Requirement: Session documentation form
+The session form SHALL record date, duration, session type, phase, mood at start and end on a scale from 1 to 10, risk level, interventions chosen from the practice's list of interventions, clinical notes, the plan for the next session, homework given, and the status of each homework under review. The patient and the session number SHALL be shown but not editable.
+
+#### Scenario: Recording mood
+- **WHEN** a user sets the mood at the start of a session
+- **THEN** the value is between 1 and 10
+
+#### Scenario: Reviewing homework
+- **WHEN** a user marks a carried-over homework as `partial`
+- **THEN** the session stores that homework with status `partial`
+
+### Requirement: Automatic saving
+The session form SHALL save changes automatically 2.5 seconds after the user stops editing, and SHALL show whether changes are being saved or have been saved. There is no separate save button.
+
+#### Scenario: Typing notes
+- **WHEN** a user types clinical notes and pauses for 2.5 seconds
+- **THEN** the notes are saved and the form shows that they were saved
+
+### Requirement: Finalize from the form
+The form SHALL let the user finalize a draft once it has a date, a session type and a risk level. Finalizing SHALL save the current values together with status `final`, without waiting for automatic saving.
+
+#### Scenario: Risk level missing
+- **WHEN** a draft has no risk level
+- **THEN** "Abschließen" is disabled
+
+#### Scenario: Finalizing
+- **WHEN** a user finalizes a complete draft
+- **THEN** the session is saved with its latest values as `final` and cannot be finalized again
+
+### Requirement: Context while documenting
+While documenting a session, the UI SHALL show the patient's treatment plan (therapy form, phase and active goals) and the previous session (its date, its risk level when it was not `none`, and its plan for the next session), when they exist.
+
+#### Scenario: Plan for this session
+- **WHEN** a user opens session 5 and session 4 has a plan for the next session
+- **THEN** that plan is shown next to the form
+
 ### Requirement: Session lists
 The system SHALL list sessions page by page with the total count, newest first by session date, optionally filtered by patient and by status. Sessions that were deleted SHALL NOT be listed or found.
 

@@ -30,6 +30,10 @@ Each goal SHALL have a description, a priority, and a status of `active`, `achie
 - **WHEN** a user updates a plan and sets one goal's status to `achieved`
 - **THEN** the returned plan shows that goal as `achieved` and the other goals unchanged
 
+#### Scenario: Adding a goal in the form
+- **WHEN** a user adds a goal on the treatment plan tab
+- **THEN** the new goal starts with status `active` and priority 2
+
 #### Scenario: Removing a goal
 - **WHEN** a user updates a plan and leaves one goal out
 - **THEN** that goal is no longer part of the plan

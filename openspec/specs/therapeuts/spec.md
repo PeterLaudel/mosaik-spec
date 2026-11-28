@@ -19,6 +19,17 @@ The system SHALL list all therapeuts and SHALL let users create a therapeut and 
 - **WHEN** a user changes the IBAN of an existing therapeut
 - **THEN** the stored profile has the new IBAN and later invoices use it
 
+### Requirement: Single practice profile in the UI
+The therapeuts page SHALL edit the first therapeut when one exists, and otherwise SHALL create one.
+
+#### Scenario: First visit
+- **WHEN** a user opens the therapeuts page before any therapeut exists and saves the form
+- **THEN** a therapeut is created
+
+#### Scenario: Later visits
+- **WHEN** a therapeut exists and the user saves the form
+- **THEN** that therapeut is updated and no second one is created
+
 ### Requirement: Invoice issuer
 The first therapeut (lowest id) SHALL act as the issuer of invoices. While no therapeut exists, the system SHALL report that there is no issuer.
 
