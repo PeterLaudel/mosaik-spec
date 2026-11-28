@@ -12,16 +12,42 @@ A patient record SHALL hold name, surname, email, birthdate, address (street, ci
 - **WHEN** a patient is created with billing information that names another person, such as a parent
 - **THEN** the record keeps the patient's own data and the billing contact separately
 
-### Requirement: Create and update patients
-The system SHALL let users create a patient and update all fields of an existing patient.
+### Requirement: Create a patient
+The create patient page SHALL show one form with the patient's personal data (Vorname, Nachname, E-Mail, Geburtsdatum, Diagnose, Straße, PLZ, Stadt), the billing contact, and the invoice password. A new patient SHALL start with "Rechnung an Patienten" selected and without an invoice password. Submitting a valid form SHALL store the patient, confirm with "Patient wurde angelegt", and return to the patients list.
 
 #### Scenario: Creating a patient
-- **WHEN** a user submits a complete new patient
-- **THEN** the patient is stored and returned with a new id
+- **WHEN** a user fills in all required fields and chooses "Anlegen"
+- **THEN** the patient is stored with a new id and the user is back on the patients list with the confirmation shown
 
-#### Scenario: Updating a patient
-- **WHEN** a user saves changes to an existing patient
-- **THEN** the stored record reflects the changes and is returned
+#### Scenario: Empty diagnosis
+- **WHEN** a user leaves the diagnosis empty
+- **THEN** the patient is stored without a diagnosis
+
+### Requirement: Patient form validation
+The patient form SHALL require name, surname, birthdate, street and city for both the patient and the billing contact, a valid email address for both, and a five-digit postal code for both. Invalid fields SHALL show a message and the form SHALL NOT be submitted. The diagnosis SHALL be optional.
+
+#### Scenario: Missing surname
+- **WHEN** a user submits the form without a surname
+- **THEN** the field shows "Dieses Feld ist erforderlich" and nothing is saved
+
+#### Scenario: Invalid postal code
+- **WHEN** a user enters `1234` as PLZ
+- **THEN** the field shows "Bitte geben Sie eine gültige Postleitzahl ein" and nothing is saved
+
+#### Scenario: Invalid email
+- **WHEN** a user enters an email address without a domain
+- **THEN** the field shows "Bitte geben Sie eine gültige E-Mail-Adresse ein" and nothing is saved
+
+### Requirement: Edit a patient
+Opening a patient SHALL show the same form filled with the patient's data on the patient's overview tab, next to the sessions, treatment plan and reports tabs. "Rechnung an Patienten" SHALL be preselected when the billing contact's name, surname, email and address all equal the patient's own, and the invoice password option SHALL be on when the patient has a password. Saving SHALL update all fields of the patient.
+
+#### Scenario: Patient with a separate billing contact
+- **WHEN** a user opens a patient whose invoices go to a parent
+- **THEN** "Rechnung an Patienten" is not selected and the parent's billing data is shown
+
+#### Scenario: Changing the address
+- **WHEN** a user changes a patient's street and chooses "Speichern"
+- **THEN** the stored patient has the new street
 
 ### Requirement: Billing contact defaults to the patient
 The patient form SHALL offer to bill the patient themselves ("Rechnung an Patienten"). While that is selected, the billing name, surname, email and address SHALL be copied from the patient's own data and SHALL NOT be editable.
