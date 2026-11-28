@@ -30,6 +30,17 @@ The therapeuts page SHALL edit the first therapeut when one exists, and otherwis
 - **WHEN** a therapeut exists and the user saves the form
 - **THEN** that therapeut is updated and no second one is created
 
+### Requirement: Therapeut form validation
+Every field of the therapeut form SHALL be required, and the email SHALL be a valid address. Invalid fields SHALL show a message and nothing SHALL be saved. Saving a valid form SHALL confirm with "Therapeut gespeichert".
+
+#### Scenario: Missing IBAN
+- **WHEN** a user saves the form without an IBAN
+- **THEN** the field shows "IBAN ist erforderlich" and nothing is saved
+
+#### Scenario: Saving the profile
+- **WHEN** a user saves a complete form
+- **THEN** the profile is stored and "Therapeut gespeichert" is shown
+
 ### Requirement: Invoice issuer
 The first therapeut (lowest id) SHALL act as the issuer of invoices. While no therapeut exists, the system SHALL report that there is no issuer.
 

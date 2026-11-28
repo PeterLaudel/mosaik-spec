@@ -38,6 +38,28 @@ Each goal SHALL have a description, a priority, and a status of `active`, `achie
 - **WHEN** a user updates a plan and leaves one goal out
 - **THEN** that goal is no longer part of the plan
 
+### Requirement: Treatment plan tab
+The patient's "Behandlungsplan" tab SHALL show the plan form: Therapieform, Phase, Beginn, an optional Ende, Bewilligte Sitzungen, Notizen, and the list of Therapieziele, each with a description and a status. When the patient has no plan yet, the form SHALL start with today as start date, `Einzeltherapie`, phase `Diagnostik` and no goals. Goals SHALL be added with "+ Therapieziel hinzufügen" and removed individually.
+
+#### Scenario: Patient without a plan
+- **WHEN** a user opens the tab for a patient who has no plan
+- **THEN** the form shows `Einzeltherapie`, `Diagnostik`, today's date as Beginn and no goals
+
+#### Scenario: Patient with a plan
+- **WHEN** a user opens the tab for a patient who has a plan
+- **THEN** the form shows the stored plan and its goals
+
+### Requirement: Save from the tab
+Saving the form SHALL create the plan when the patient has none and update it otherwise, store an empty end date and empty notes as missing, and confirm with "Behandlungsplan gespeichert". The user SHALL stay on the tab.
+
+#### Scenario: First save
+- **WHEN** a user saves the form for a patient without a plan
+- **THEN** a plan is created for the patient and the confirmation is shown
+
+#### Scenario: Saving again
+- **WHEN** the user changes the plan and saves again on the same page
+- **THEN** the existing plan is updated and no second plan is created
+
 ### Requirement: Update a treatment plan
 The system SHALL let users update an existing plan by its id.
 

@@ -68,7 +68,7 @@ The system SHALL let users update any subset of a session's fields. Setting the 
 - **THEN** it is not queued for pseudonymization again
 
 ### Requirement: Start or continue from the patient's sessions tab
-The patient's sessions tab SHALL offer to continue the open draft when one exists, and otherwise to start a new session, which creates a draft and opens it. Selecting a session in the list SHALL open it.
+The patient's sessions tab SHALL list the patient's sessions with date, number, type, phase, risk level and status (drafts marked "Entwurf"), SHALL offer to continue the open draft when one exists, and otherwise to start a new session, which creates a draft and opens it. Selecting a session in the list SHALL open it.
 
 #### Scenario: Draft exists
 - **WHEN** a patient has an open draft

@@ -39,7 +39,7 @@ The patient form SHALL require name, surname, birthdate, street and city for bot
 - **THEN** the field shows "Bitte geben Sie eine gültige E-Mail-Adresse ein" and nothing is saved
 
 ### Requirement: Edit a patient
-Opening a patient SHALL show the same form filled with the patient's data on the patient's overview tab, next to the sessions, treatment plan and reports tabs. "Rechnung an Patienten" SHALL be preselected when the billing contact's name, surname, email and address all equal the patient's own, and the invoice password option SHALL be on when the patient has a password. Saving SHALL update all fields of the patient.
+Opening a patient SHALL show the same form filled with the patient's data on the "Stammdaten" tab. "Rechnung an Patienten" SHALL be preselected when the billing contact's name, surname, email and address all equal the patient's own, and the invoice password option SHALL be on when the patient has a password. Saving SHALL update all fields of the patient.
 
 #### Scenario: Patient with a separate billing contact
 - **WHEN** a user opens a patient whose invoices go to a parent
@@ -89,3 +89,25 @@ The system SHALL list patients page by page together with the total count, and S
 #### Scenario: Empty search
 - **WHEN** a user lists patients without a search term
 - **THEN** all patients are listed, page by page
+
+### Requirement: Patients list
+The patients page SHALL list patients 10 per page with name, surname, email and birthdate, SHALL offer a search field and a way to create a patient, and SHALL open a patient when it is selected. The search term and page SHALL be kept in the page address, and changing the search SHALL return to the first page.
+
+#### Scenario: Searching from page 3
+- **WHEN** a user on page 3 of the list enters a search term
+- **THEN** the list shows the first page of matching patients
+
+#### Scenario: Sharing a search
+- **WHEN** a user opens the list with `?search=Muster` in the address
+- **THEN** the list is filtered by "Muster" and the search field shows it
+
+#### Scenario: Clearing the search
+- **WHEN** a user clears the search field
+- **THEN** all patients are listed again
+
+### Requirement: Patient tabs
+A patient's page SHALL have the tabs "Stammdaten" (the patient form), "Behandlungsplan", "Sitzungen" and "Berichte", each with its own address.
+
+#### Scenario: Opening the sessions tab
+- **WHEN** a user selects "Sitzungen" on a patient's page
+- **THEN** the patient's sessions are shown and the address ends in `/sessions`

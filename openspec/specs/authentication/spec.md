@@ -42,6 +42,24 @@ The system SHALL store a user's Google OAuth tokens encrypted, so that they can 
 - **WHEN** a user signs in with Google
 - **THEN** the tokens kept for that account are stored encrypted
 
+### Requirement: Sign-in page
+The sign-in page SHALL offer "Mit Google anmelden" and explain that invoices are sent through the Google account used. After sign-in the user SHALL return to the `returnTo` path when it is a path on the same site, and otherwise to the patients list.
+
+#### Scenario: Returning after sign-in
+- **WHEN** a user signs in from `/administration/sign-in?returnTo=/administration/invoices`
+- **THEN** the user lands on `/administration/invoices`
+
+#### Scenario: Foreign return address
+- **WHEN** `returnTo` is `//evil.example` or does not start with `/`
+- **THEN** the user lands on `/administration/patients` after sign-in
+
+### Requirement: Navigation bar
+The navigation bar SHALL link to Therapeut, Patienten, Rechnungen and Leistungen, highlight the current section, and offer "Abmelden" when signed in or "Anmelden" otherwise. Signing out SHALL lead to the sign-in page; signing in from the bar SHALL return to the current page.
+
+#### Scenario: Signing out
+- **WHEN** a signed-in user chooses "Abmelden"
+- **THEN** the session ends and the sign-in page is shown
+
 ### Requirement: UI sign-in redirect
 In production the UI SHALL redirect visitors of any `/administration` page who have no session cookie to the sign-in page, passing the requested path as `returnTo`. The redirect is a convenience only; the API remains the authority on whether a session is valid.
 
