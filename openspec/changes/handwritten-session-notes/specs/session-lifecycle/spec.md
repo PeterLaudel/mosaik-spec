@@ -3,11 +3,11 @@
 ## ADDED Requirements
 
 ### Requirement: End a session
-The system SHALL let users end a draft session ("Sitzung beenden"). Ending SHALL store the rendered image of each handwritten page and, when the session has pages, queue it for transcription exactly once and set the transcription status to `pending`. The session SHALL stay a draft. Ending a final session SHALL be rejected.
+The system SHALL let users end a draft session ("Sitzung beenden"). Ending SHALL store the rendered images of the written lines of each handwritten page and, when the session has pages, queue it for transcription exactly once and set the transcription status to `pending`. The session SHALL stay a draft. Ending a final session SHALL be rejected.
 
 #### Scenario: Ending a session with handwriting
 - **WHEN** a user ends a draft that has handwritten pages
-- **THEN** the page images are stored, the session is queued for transcription, its transcription status is `pending`, and it is still a draft
+- **THEN** the line images of its pages are stored, the session is queued for transcription, its transcription status is `pending`, and it is still a draft
 
 #### Scenario: Ending twice
 - **WHEN** a user ends a draft whose transcription is already `pending` or `done`

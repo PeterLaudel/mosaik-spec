@@ -7,7 +7,7 @@ Lets therapists write session notes by hand with a pen and turns those notes int
 ## ADDED Requirements
 
 ### Requirement: Handwritten pages on a session
-A session SHALL hold an ordered list of handwritten pages. Each page SHALL store the pen strokes (points with pressure) so that it can be shown and edited again, and, once the session has been ended, a rendered image of the page. Pages SHALL be retrievable for the session whenever it is opened and SHALL be treated as the session's sensitive data.
+A session SHALL hold an ordered list of handwritten pages. Each page SHALL store the pen strokes (points with pressure) so that it can be shown and edited again, and, once the session has been ended, a rendered image of each of its written lines. Pages SHALL be retrievable for the session whenever it is opened and SHALL be treated as the session's sensitive data.
 
 #### Scenario: Saving pages
 - **WHEN** a user writes on two pages of a draft and the form saves
@@ -39,12 +39,23 @@ While a session's transcription is `pending` or `failed`, updates that change it
 - **WHEN** a session's transcription is `pending` and an update changes only the plan for the next session
 - **THEN** the plan is stored
 
+### Requirement: Lines are found from the strokes
+When a session is ended, each written page SHALL be split into lines by the vertical position of its strokes, and each line SHALL be rendered as an image of its own, in reading order from top to bottom. Small marks such as umlaut dots, full stops and accents SHALL belong to the nearest line and SHALL NOT form a line of their own.
+
+#### Scenario: Two lines on a page
+- **WHEN** a page holds two lines of writing and the session is ended
+- **THEN** two line images are stored for that page, the upper line first
+
+#### Scenario: Umlaut dots
+- **WHEN** a line contains "über" with the dots written as separate strokes
+- **THEN** the dots are part of that line's image and no extra line is created
+
 ### Requirement: Transcribe handwriting in the background
-When a session is ended, the system SHALL transcribe its pages to text in the background, page by page in order, and SHALL track a transcription status of `pending`, `done` or `failed`. A session with no pages SHALL NOT be transcribed and its status SHALL stay empty.
+When a session is ended, the system SHALL transcribe its handwriting to text in the background, page by page and line by line in order, reading each line image separately, and SHALL track a transcription status of `pending`, `done` or `failed`. The lines of a page SHALL be joined with line breaks and pages with a blank line. A session with no pages SHALL NOT be transcribed and its status SHALL stay empty.
 
 #### Scenario: Successful transcription
-- **WHEN** a session with two handwritten pages is ended and both pages are read
-- **THEN** the transcribed text of both pages is stored in page order and the status is `done`
+- **WHEN** a session is ended whose first page has the lines "Pat. berichtet über Schlafprobleme" and "seit 2 Wochen" and whose second page has the line "HA: Schlaftagebuch", and all lines are read
+- **THEN** the stored transcription is the two lines of page 1 separated by a line break, a blank line, and the line of page 2, and the status is `done`
 
 #### Scenario: Nothing written by hand
 - **WHEN** a session without pages is ended
@@ -70,10 +81,10 @@ Transcription SHALL run in the background worker. A failed transcription SHALL s
 - **AND** once the model is reachable again, a later attempt succeeds and the status becomes `done`
 
 ### Requirement: Handwriting stays on the local system
-Page images SHALL be sent only to the local vision model (Ollama) and to no other service. Because handwriting cannot be pseudonymized before it is read, this is the one case in which unpseudonymized clinical content goes to a language model. The vision model SHALL be configured separately from the text model.
+Line images SHALL be sent only to the local vision model (Ollama) and to no other service. Because handwriting cannot be pseudonymized before it is read, this is the one case in which unpseudonymized clinical content goes to a language model. The vision model SHALL be configured separately from the text model.
 
-#### Scenario: Transcribing a page
-- **WHEN** a page is transcribed
+#### Scenario: Transcribing a line
+- **WHEN** a line is transcribed
 - **THEN** its image is sent to the configured local Ollama vision model and nowhere else
 
 ### Requirement: Pen canvas in the session form
@@ -92,8 +103,12 @@ The session form SHALL offer a writing area for the clinical notes that accepts 
 - **THEN** the pages are shown as they were written and can be written on further
 
 ### Requirement: Transcription status in the form
-While a transcription is `pending`, the form SHALL show that the handwriting is being transcribed and SHALL show the clinical notes as read-only; it SHALL refresh every 2 seconds until the status changes. When it is `done`, the form SHALL show the notes for review next to the handwritten pages. When it is `failed`, the form SHALL say that transcription is being retried.
+While a transcription is `pending`, the form SHALL show that the handwriting is being transcribed and SHALL show the clinical notes as read-only; it SHALL refresh every 2 seconds until the status changes. When it is `done`, the form SHALL show the notes for review side by side with the handwritten pages on screens at least 768 px wide, and below the pages on narrower screens. When it is `failed`, the form SHALL say that transcription is being retried.
 
 #### Scenario: Waiting for the text
 - **WHEN** a user ends a session with handwritten pages
 - **THEN** the form shows that the handwriting is being transcribed until the status is `done`, then shows the editable notes next to the pages
+
+#### Scenario: Reviewing on a tablet
+- **WHEN** a transcription is `done` and the form is shown on a screen 768 px wide or wider
+- **THEN** the handwritten pages and the transcribed notes are shown side by side
