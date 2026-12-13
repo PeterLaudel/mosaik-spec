@@ -40,7 +40,7 @@ While a session's transcription is `pending` or `failed`, updates that change it
 - **THEN** the plan is stored
 
 ### Requirement: Lines are found from the strokes
-When a session is ended, each written page SHALL be split into lines by the vertical position of its strokes, and each line SHALL be rendered as an image of its own, in reading order from top to bottom. Small marks such as umlaut dots, full stops and accents SHALL belong to the nearest line and SHALL NOT form a line of their own.
+When a session is ended, each written page SHALL be split into lines by the vertical position of its strokes, and each line SHALL be rendered as an image of its own, in reading order from top to bottom. Flat marks such as umlaut dots, full stops, accents, crossbars and underlines SHALL belong to the nearest line and SHALL NOT form a line of their own, however wide they are.
 
 #### Scenario: Two lines on a page
 - **WHEN** a page holds two lines of writing and the session is ended
@@ -49,6 +49,10 @@ When a session is ended, each written page SHALL be split into lines by the vert
 #### Scenario: Umlaut dots
 - **WHEN** a line contains "über" with the dots written as separate strokes
 - **THEN** the dots are part of that line's image and no extra line is created
+
+#### Scenario: Top bar written as its own stroke
+- **WHEN** the top bar of a capital "F" at the start of a line is written as a separate, wide stroke above the rest of the line
+- **THEN** the bar is part of that line's image and no extra line is created
 
 ### Requirement: Transcribe handwriting in the background
 When a session is ended, the system SHALL transcribe its handwriting to text in the background, page by page and line by line in order, reading each line image separately, and SHALL track a transcription status of `pending`, `done` or `failed`. The lines of a page SHALL be joined with line breaks and pages with a blank line. A session with no pages SHALL NOT be transcribed and its status SHALL stay empty.
