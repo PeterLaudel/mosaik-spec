@@ -7,11 +7,11 @@ Therapists document sessions on an iPad with a pen, but the session form only ac
 ## What Changes
 
 - Add a pen canvas to the session form. The therapist writes the clinical notes by hand with the Apple Pencil; the strokes are saved automatically with the draft, across as many pages as needed.
-- Add "Sitzung beenden" to a draft. It turns the handwritten pages into text in the background with a **local** vision model (Ollama). The text is placed in the clinical notes, where the therapist reviews and corrects it.
+- Add "Sitzung beenden" to a draft. It turns the handwritten pages into text in the background with a **local** vision model (Ollama), reading them line by line. The text is placed in the clinical notes, where the therapist reviews and corrects it.
 - Block finalizing while a transcription is still running, so that pseudonymization always runs on the reviewed text. Finalizing and pseudonymization stay as they are.
 - Replace the mood sliders with one-tap buttons 1–10 for mood at start and end, and make the risk level one-tap as well, so the form works well with a pen.
 - Extend the context panel with a short overview: which session this is and how many sessions the patient has had, and the last session in brief (date, mood start/end, risk, interventions, homework given, plan for this session, first lines of its notes).
-- Record an explicit exception to the "pseudonymize first" rule: handwriting can only be pseudonymized after it is read, so the page images go to the local vision model unpseudonymized. They never leave the system.
+- Record an explicit exception to the "pseudonymize first" rule: handwriting can only be pseudonymized after it is read, so the images of the written lines go to the local vision model unpseudonymized. They never leave the system.
 
 ## Capabilities
 
